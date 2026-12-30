@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoPreroll</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">
+                <div class="logo-box" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#9147FF" fill-opacity="0.22" stroke="#A970FF" stroke-width="1.8"/>
+                        <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#EFEFF1"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="title-row">
+                        <h1>NoPreroll</h1>
+                        <span class="version">v1.0.0</span>
+                    </div>
+                    <p class="subtitle">Anti pré-roll Twitch en direct</p>
+                </div>
+            </div>
+            <span id="statusBadge" class="status-pill active">Actif</span>
+        </header>
+
+        <section class="card main-toggle-card">
+            <div class="setting-row">
+                <div class="setting-info">
+                    <span class="setting-title">Bloquer les pré-rolls</span>
+                    <span class="setting-desc">Coupe les pubs au clic sur un live (versées à Twitch)</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggleEnabled" checked />
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section id="subSettings" class="card settings-list">
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="label-with-tag">
+                        <span class="setting-title">Bloquer aussi les mid-rolls</span>
+                        <span class="tag-streamer">Soutien streamer</span>
+                    </div>
+                    <span class="setting-desc">Désactivé par défaut pour laisser les pubs lancées pendant le live</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggleMidroll" />
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <span class="setting-title">Token initial Popout</span>
+                    <span class="setting-desc">Évite l'injection du pré-roll dès la requête GraphQL</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="togglePopoutToken" checked />
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <span class="setting-title">Badge dans le lecteur</span>
+                    <span class="setting-desc">Affiche un indicateur discret lors d'un contournement</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggleBanner" checked />
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="card stats-card">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span id="statPrerolls" class="stat-value">0</span>
+                    <span class="stat-label">Pré-rolls évités</span>
+                </div>
+                <div class="stat-box">
+                    <span id="statMidrolls" class="stat-value muted">0</span>
+                    <span class="stat-label">Mid-rolls bloqués</span>
+                </div>
+            </div>
+            <div class="stats-footer">
+                <span id="lastChannel" class="last-channel">Compatible avec TwitchNoSub</span>
+                <button id="resetStatsBtn" type="button" class="reset-btn">Réinitialiser</button>
+            </div>
+        </section>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

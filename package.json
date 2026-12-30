@@ -1,0 +1,23 @@
+{
+    "name": "nopreroll",
+    "version": "1.0.0",
+    "description": "Extension Chrome & Userscript pour bloquer les publicités pré-roll sur les lives Twitch (compatible TwitchNoSub)",
+    "scripts": {
+        "build": "node tools/build.js",
+        "check": "node --check src/worker_patch.js && node --check src/page.js && node --check src/bridge.js && node --check popup/popup.js && node --check userscript/nopreroll.user.js"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DollyBabyKing/NoPreroll.git"
+    },
+    "keywords": [
+        "twitch",
+        "preroll",
+        "adblock",
+        "chrome-extension",
+        "userscript",
+        "hls"
+    ],
+    "author": "DollyBabyKing",
+    "license": "MIT"
+}
